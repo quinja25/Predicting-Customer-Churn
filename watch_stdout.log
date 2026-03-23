@@ -1,0 +1,15 @@
+[17:43:12] Watcher started. Polling every 30s. Only the Jupyter kernel is running.
+[17:43:42] Cell completed (exec_count now 26)
+[17:43:42] ERROR in cell 40: NameError: name 'np' is not defined
+[17:43:42] *** ERROR DETECTED — alerting for fix ***
+[17:47:06] ==================================================
+[17:47:06] Watcher restarted (stale-error-aware). Baseline exec=26.
+[17:47:06] Waiting for Jupyter kernel to complete cell 39 (XGB)...
+[18:39:06] Cell completed! exec_count advanced to 30
+[18:39:06] Notebook saved cleanly (max_exec=30, no new errors)
+[19:08:06] Notebook saved cleanly (max_exec=30, no new errors)
+[19:17:06] Notebook saved cleanly (max_exec=30, no new errors)
+[19:22:06] Notebook saved cleanly (max_exec=30, no new errors)
+[19:23:36] Notebook saved cleanly (max_exec=30, no new errors)
+[19:24:06] Notebook saved cleanly (max_exec=30, no new errors)
+[22:55:36] ✓ submission.csv EXISTS — pipeline complete!
