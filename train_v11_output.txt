@@ -1,0 +1,121 @@
+============================================================
+train_v11.py  --  FT-Transformer + 6-model hill climbing
+============================================================
+Device : cuda
+GPU    : NVIDIA GeForce RTX 3070
+
+Loading data...
+Train: 594194  Test: 254655  Origin: 7043
+Precomputing origin statistics...
+Building all_base (train + origin)...
+all_ft base shape (before fold TE): (601237, 104)
+N-gram cols: 15 bi-grams + 4 tri-grams = 19 total
+Building test features...
+all_ft=(601237, 104)  Xt_ft=(254655, 104)
+
+============================================================
+FT-Transformer Training  (5-fold)
+  d_token=128  n_heads=8  n_layers=2  d_ffn=256
+  lr=0.0001  wd=1e-05  batch=4096  AMP=True
+============================================================
+Approx model params: 302,337  (actual may vary by fold TE cols)
+
+-- Fold 1/5  (tr=480,989  va=120,248) --
+  Features after TE: 144
+  GPU memory after data load: 0.  epoch 002 | val_auc 0.914107
+  epoch 003 | val_auc 0.914485
+  epoch 004 | val_auc 0.914657
+  epoch 005 | val_auc 0.915106
+  epoch 006 | val_auc 0.914916
+  epoch 007 | val_auc 0.915482
+  epoch 008 | val_auc 0.915673
+  epoch 009 | val_auc 0.915711
+  epoch 010 | val_auc 0.915305
+  epoch 011 | val_auc 0.915654
+  epoch 012 | val_auc 0.915505
+  epoch 013 | val_auc 0.915606
+  epoch 014 | val_auc 0.915598
+  epoch 015 | val_auc 0.915645
+  epoch 016 | val_auc 0.915933
+  epoch 017 | val_auc 0.915677
+  epoch 018 | val_auc 0.915863
+  epoch 019 | val_auc 0.915886
+  epoch 020 | val_auc 0.915765
+  epoch 021 | val_auc 0.915932
+  epoch 022 | val_auc 0.915551
+  epoch 023 | val_auc 0.915867
+  epoch 024 | val_auc 0.915953
+  epoch 025 | val_auc 0.915807
+  epoch 026 | val_auc 0.915705
+  epoch 027 | val_auc 0.915619
+  epoch 028 | val_auc 0.915454
+  epoch 029 | val_auc 0.915577
+  epoch 030 | val_auc 0.915304
+  epoch 031 | val_auc 0.915370
+  epoch 032 | val_auc 0.915208
+  epoch 033 | val_auc 0.915333
+  epoch 034 | val_auc 0.915311
+  epoch 035 | val_auc 0.915230
+  epoch 036 | val_auc 0.915152
+  epoch 037 | val_auc 0.915070
+  epoch 038 | val_auc 0.914948
+  epoch 039 | val_auc 0.914978
+  Early stop at epoch 39  (best epoch=24)
+  OK Fold 1  best_auc=0.91595  (19108s)
+
+-- Fold 2/5  (tr=480,989  va=120,248) --
+  Features after TE: 144
+  epoch 001 | val_auc 0.912327
+  epoch 002 | val_auc 0.914001
+  epoch 003 | val_auc 0.914602
+  epoch 004 | val_auc 0.915085
+  epoch 005 | val_auc 0.915311
+  epoch 006 | val_auc 0.915654
+  epoch 007 | val_auc 0.915845
+  epoch 008 | val_auc 0.915162
+  epoch 009 | val_auc 0.915925
+  epoch 010 | val_auc 0.915412
+  epoch 011 | val_auc 0.915787
+  epoch 012 | val_auc 0.915861
+  epoch 013 | val_auc 0.915679
+  epoch 014 | val_auc 0.916179
+  epoch 015 | val_auc 0.916077
+  epoch 016 | val_auc 0.916127
+  epoch 017 | val_auc 0.916136
+  epoch 018 | val_auc 0.916168
+  epoch 019 | val_auc 0.916184
+  epoch 020 | val_auc 0.916332
+  epoch 021 | val_auc 0.916217
+  epoch 022 | val_auc 0.916192
+  epoch 023 | val_auc 0.916399
+  epoch 024 | val_auc 0.916236
+  epoch 025 | val_auc 0.915778
+  epoch 026 | val_auc 0.916068
+  epoch 027 | val_auc 0.916042
+  epoch 028 | val_auc 0.916164
+  epoch 029 | val_auc 0.915920
+  epoch 030 | val_auc 0.915898
+  epoch 031 | val_auc 0.916024
+  epoch 032 | val_auc 0.915612
+  epoch 033 | val_auc 0.915909
+  epoch 034 | val_auc 0.915716
+  epoch 035 | val_auc 0.915630
+  epoch 036 | val_auc 0.915948
+  epoch 037 | val_auc 0.915779
+  epoch 038 | val_auc 0.915810
+  Early stop at epoch 38  (best epoch=23)
+  OK Fold 2  best_auc=0.91640  (11463s)
+
+-- Fold 3/5  (tr=480,990  va=120,247) --
+  Features after TE: 144
+  epoch 001 | val_auc 0.913835
+  epoch 002 | val_auc 0.915022
+  epoch 003 | val_auc 0.915354
+  epoch 004 | val_auc 0.915903
+  epoch 005 | val_auc 0.916401
+  epoch 006 | val_auc 0.916102
+  epoch 007 | val_auc 0.916560
+  epoch 008 | val_auc 0.916487
+  epoch 009 | val_auc 0.916894
+  epoch 010 | val_auc 0.916229
+  epoch 011 | val_auc 0.916611
