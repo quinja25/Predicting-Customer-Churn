@@ -1,0 +1,247 @@
+============================================================
+train_v5.py  --  v5: A+B+H+D improvements + MLP ensemble
+============================================================
+Train: (594194, 21)  Test: (254655, 20)  Origin: (7043, 22)
+Y_all: 601237 rows, churn rate=0.226
+Building all_base features...
+N-gram cols: 15 bi-grams + 4 tri-grams = 19 total
+all_xgb base (before fold TE): (601237, 104)
+all_cat: (601237, 82)  cat_features: 15
+all_lgb: (601237, 120)  lgb_cat_cols: 15
+all_mlp base (before fold TE): (601237, 104)
+Building test features...
+Xt_xgb base: (254655, 104)
+Xt_cat: (254655, 82)
+Xt_lgb: (254655, 120)
+
+Shapes summary:
+  all_xgb=(601237, 104)  Xt_xgb=(254655, 104)
+  all_cat=(601237, 82)  Xt_cat=(254655, 82)
+  all_lgb=(601237, 120)  Xt_lgb=(254655, 120)
+  all_mlp=(601237, 104)  Xt_mlp=(254655, 104)
+MLP device: cpu
+
+Fitting OHE for Ridge stage...
+
+============================================================
+XGB Training  (5-fold  Ridge -> XGB)
+============================================================
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:603: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr[f'TE_ng_{col}']  = enc_ng_tr[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:604: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val[f'TE_ng_{col}'] = enc_ng_val[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:605: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te[f'TE_ng_{col}']  = enc_ng_te[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:629: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr['ridge_pred']  = r_tr
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:630: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val['ridge_pred'] = r_val
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:631: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te['ridge_pred']  = r_te
+  Fold 1: Ridge=0.91082  XGB=0.91500  best_iter=453
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:603: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr[f'TE_ng_{col}']  = enc_ng_tr[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:604: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val[f'TE_ng_{col}'] = enc_ng_val[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:605: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te[f'TE_ng_{col}']  = enc_ng_te[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:629: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr['ridge_pred']  = r_tr
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:630: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val['ridge_pred'] = r_val
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:631: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te['ridge_pred']  = r_te
+  Fold 2: Ridge=0.90972  XGB=0.91529  best_iter=578
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:603: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr[f'TE_ng_{col}']  = enc_ng_tr[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:604: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val[f'TE_ng_{col}'] = enc_ng_val[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:605: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te[f'TE_ng_{col}']  = enc_ng_te[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:629: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr['ridge_pred']  = r_tr
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:630: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val['ridge_pred'] = r_val
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:631: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te['ridge_pred']  = r_te
+  Fold 3: Ridge=0.90802  XGB=0.91290  best_iter=453
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:603: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr[f'TE_ng_{col}']  = enc_ng_tr[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:604: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val[f'TE_ng_{col}'] = enc_ng_val[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:605: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te[f'TE_ng_{col}']  = enc_ng_te[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:629: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr['ridge_pred']  = r_tr
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:630: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val['ridge_pred'] = r_val
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:631: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te['ridge_pred']  = r_te
+  Fold 4: Ridge=0.90964  XGB=0.91416  best_iter=453
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:603: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr[f'TE_ng_{col}']  = enc_ng_tr[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:604: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val[f'TE_ng_{col}'] = enc_ng_val[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:605: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te[f'TE_ng_{col}']  = enc_ng_te[:, j].astype('float32')
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:629: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_tr['ridge_pred']  = r_tr
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:630: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_val['ridge_pred'] = r_val
+C:\Users\jaeyo\Projects\predict-customer-churn\train_v5.py:631: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X_te['ridge_pred']  = r_te
+  Fold 5: Ridge=0.90954  XGB=0.91509  best_iter=453
+Ridge OOF AUC : 0.90955
+XGB   OOF AUC : 0.91445
+Elapsed: 321s
+
+============================================================
+CatBoost Training  (5-fold)
+============================================================
+0:	learn: 0.6541857	test: 0.6542434	best: 0.6542434 (0)	total: 45ms	remaining: 1m 30s
+500:	learn: 0.3584911	test: 0.3657263	best: 0.3657263 (500)	total: 20.1s	remaining: 1m
+1000:	learn: 0.3532021	test: 0.3651549	best: 0.3651333 (913)	total: 40s	remaining: 39.9s
+bestTest = 0.365133328
+bestIteration = 913
+Shrink model to first 914 iterations.
+  Fold 1: CAT AUC = 0.91454
+0:	learn: 0.6541714	test: 0.6541388	best: 0.6541388 (0)	total: 178ms	remaining: 5m 56s
+500:	learn: 0.3589131	test: 0.3643250	best: 0.3643250 (500)	total: 20.2s	remaining: 1m
+1000:	learn: 0.3536013	test: 0.3635346	best: 0.3635311 (998)	total: 40.1s	remaining: 40s
+1500:	learn: 0.3494014	test: 0.3634514	best: 0.3634133 (1400)	total: 1m	remaining: 20s
+bestTest = 0.3634133455
+bestIteration = 1400
+Shrink model to first 1401 iterations.
+  Fold 2: CAT AUC = 0.91556
+0:	learn: 0.6543294	test: 0.6541744	best: 0.6541744 (0)	total: 298ms	remaining: 9m 56s
+500:	learn: 0.3597661	test: 0.3613632	best: 0.3613632 (500)	total: 20.7s	remaining: 1m 1s
+1000:	learn: 0.3545939	test: 0.3604965	best: 0.3604962 (995)	total: 40.9s	remaining: 40.8s
+1500:	learn: 0.3503811	test: 0.3602381	best: 0.3602203 (1478)	total: 1m 1s	remaining: 20.3s
+bestTest = 0.3602202979
+bestIteration = 1478
+Shrink model to first 1479 iterations.
+  Fold 3: CAT AUC = 0.91691
+0:	learn: 0.6540688	test: 0.6543659	best: 0.6543659 (0)	total: 43.1ms	remaining: 1m 26s
+500:	learn: 0.3587640	test: 0.3647055	best: 0.3647051 (499)	total: 20.4s	remaining: 1m 1s
+1000:	learn: 0.3536036	test: 0.3641495	best: 0.3641405 (954)	total: 40.7s	remaining: 40.6s
+bestTest = 0.3640902363
+bestIteration = 1228
+Shrink model to first 1229 iterations.
+  Fold 4: CAT AUC = 0.91481
+0:	learn: 0.6542814	test: 0.6541562	best: 0.6541562 (0)	total: 42.2ms	remaining: 1m 24s
+500:	learn: 0.3595108	test: 0.3622165	best: 0.3622164 (499)	total: 20.4s	remaining: 1m 1s
+1000:	learn: 0.3542474	test: 0.3614637	best: 0.3614637 (1000)	total: 40.7s	remaining: 40.6s
+bestTest = 0.3613838698
+bestIteration = 1280
+Shrink model to first 1281 iterations.
+  Fold 5: CAT AUC = 0.91617
+CAT OOF AUC : 0.91559
+Elapsed: 307s
+
+============================================================
+LightGBM Training  (5-fold)
+============================================================
+[500]	valid_0's binary_logloss: 0.373241
+[1000]	valid_0's binary_logloss: 0.369995
+[1500]	valid_0's binary_logloss: 0.367952
+[2000]	valid_0's binary_logloss: 0.36618
+[2500]	valid_0's binary_logloss: 0.364555
+[3000]	valid_0's binary_logloss: 0.36311
+[3500]	valid_0's binary_logloss: 0.361725
+[4000]	valid_0's binary_logloss: 0.360476
+[4500]	valid_0's binary_logloss: 0.359295
+[5000]	valid_0's binary_logloss: 0.358155
+  Fold 1: LGB AUC = 0.91763
+[500]	valid_0's binary_logloss: 0.375664
+[1000]	valid_0's binary_logloss: 0.372454
+[1500]	valid_0's binary_logloss: 0.370394
+[2000]	valid_0's binary_logloss: 0.368653
+[2500]	valid_0's binary_logloss: 0.367104
+[3000]	valid_0's binary_logloss: 0.36568
+[3500]	valid_0's binary_logloss: 0.3644
+[4000]	valid_0's binary_logloss: 0.363184
+[4500]	valid_0's binary_logloss: 0.362008
+[5000]	valid_0's binary_logloss: 0.360944
+  Fold 2: LGB AUC = 0.91611
+[500]	valid_0's binary_logloss: 0.374893
+[1000]	valid_0's binary_logloss: 0.371674
+[1500]	valid_0's binary_logloss: 0.369594
+[2000]	valid_0's binary_logloss: 0.367862
+[2500]	valid_0's binary_logloss: 0.366288
+[3000]	valid_0's binary_logloss: 0.364827
+[3500]	valid_0's binary_logloss: 0.363551
+[4000]	valid_0's binary_logloss: 0.362341
+[4500]	valid_0's binary_logloss: 0.361179
+[5000]	valid_0's binary_logloss: 0.360124
+  Fold 3: LGB AUC = 0.91634
+[500]	valid_0's binary_logloss: 0.373519
+[1000]	valid_0's binary_logloss: 0.370295
+[1500]	valid_0's binary_logloss: 0.368232
+[2000]	valid_0's binary_logloss: 0.36649
+[2500]	valid_0's binary_logloss: 0.36502
+[3000]	valid_0's binary_logloss: 0.36365
+[3500]	valid_0's binary_logloss: 0.362309
+[4000]	valid_0's binary_logloss: 0.361086
+[4500]	valid_0's binary_logloss: 0.35996
+[5000]	valid_0's binary_logloss: 0.358919
+  Fold 4: LGB AUC = 0.91717
+[500]	valid_0's binary_logloss: 0.374415
+[1000]	valid_0's binary_logloss: 0.371227
+[1500]	valid_0's binary_logloss: 0.36922
+[2000]	valid_0's binary_logloss: 0.367556
+[2500]	valid_0's binary_logloss: 0.366037
+[3000]	valid_0's binary_logloss: 0.364633
+[3500]	valid_0's binary_logloss: 0.363274
+[4000]	valid_0's binary_logloss: 0.362014
+[4500]	valid_0's binary_logloss: 0.360888
+[5000]	valid_0's binary_logloss: 0.359827
+  Fold 5: LGB AUC = 0.91653
+LGB OOF AUC : 0.91675
+Elapsed: 740s
+
+============================================================
+MLP Training  (5-fold  PyTorch GPU  seed=777)
+============================================================
+  Fold 1: MLP AUC=0.91623  best_epoch=29/44
+  Fold 2: MLP AUC=0.91597  best_epoch=18/33
+  Fold 3: MLP AUC=0.91595  best_epoch=14/29
+  Fold 4: MLP AUC=0.91695  best_epoch=24/39
+  Fold 5: MLP AUC=0.91702  best_epoch=34/49
+MLP OOF AUC : 0.91627
+Elapsed: 4736s
+
+Saved raw OOF/test .npy files to submissions/
+
+============================================================
+Hill Climbing Ensemble  (XGB + CAT + LGB + MLP)
+============================================================
+Individual OOF AUCs:
+  XGB : 0.91445
+  CAT : 0.91559
+  LGB : 0.91675
+  MLP : 0.91627
+
+Pairwise OOF correlations:
+        xgb     cat     lgb     mlp
+xgb  1.0000  0.9827  0.9809  0.9482
+cat  0.9827  1.0000  0.9913  0.9526
+lgb  0.9809  0.9913  1.0000  0.9595
+mlp  0.9482  0.9526  0.9595  1.0000
+
+Starting from best model: lgb  AUC=0.91675
+  Iter 1: +mlp w=+0.500  blend AUC=0.91740
+  Iter 2: +xgb w=+0.280  blend AUC=0.91753
+  Converged at iteration 2
+
+Final blend OOF AUC : 0.91753
+Effective weights   : {'lgb': 1.0, 'mlp': np.float64(0.5000000000000009), 'xgb': np.float64(0.2800000000000007)}
+
+submissions/submission_v5.csv saved  (254655 rows)
+       id     Churn
+0  594194  0.565721
+1  594195  0.030225
+2  594196  0.574619
+3  594197  0.176361
+4  594198  0.810696
+
+Done!
