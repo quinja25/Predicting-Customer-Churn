@@ -1,5 +1,6 @@
 # Claude Code
 CLAUDE.md
+.claude/settings.local.json
 
 # Python
 __pycache__/
@@ -7,9 +8,28 @@ __pycache__/
 *.egg-info/
 .env
 
-# Jupyter
-.ipynb_checkpoints/
+# Reference notebook
+notebooks/s6e3-ridge-xgb-n-gram-0-91927-cv.ipynb
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Large data files
+data/train.csv
+data/test.csv
+data/knn_neighbors_k8.npy
+
+# Model output files
+submissions/
+*.npy
+
+# Training artifacts
+catboost_info/
+
+# Dev utilities
+.claude/

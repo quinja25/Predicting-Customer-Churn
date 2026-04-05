@@ -1,0 +1,11 @@
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+lightgbm
+catboost
+torch
+torchvision
+torch-geometric
+faiss-cpu
